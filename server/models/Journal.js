@@ -1,6 +1,10 @@
 const mongoose = require('mongoose');
 
-const EntrySchema = new mongoose.Schema({
+const JournalSchema = new mongoose.Schema({
+    name: {
+        type: String,
+        required: true
+    },
     owner: {
         type: mongoose.Schema.ObjectId,
         required: true,
@@ -8,5 +12,5 @@ const EntrySchema = new mongoose.Schema({
     }
 });
 
-const EntryModel = mongoose.model('Entry', EntrySchema);
-module.exports = EntryModel;
+const JournalModel = mongoose.model('Journal', JournalSchema);
+module.exports = JournalModel;
