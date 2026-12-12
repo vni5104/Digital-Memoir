@@ -2,7 +2,7 @@ const path = require('path');
 
 module.exports = {
     entry: {
-        app: './client/entry.jsx',
+        app: './client/app.jsx',
         login: './client/login.jsx'
     },
     module: {

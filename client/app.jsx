@@ -10,7 +10,7 @@ const { createRoot } = require('react-dom/client');
 //     const content = e.target.querySelector("#content").value;
 // };
 
-const CreateEntryForm = (props) => {
+const CreateEntryWindow = (props) => {
     return (
         <form id="entryForm">
             <input id="title" type="text" placeholder="Title" />
@@ -21,13 +21,18 @@ const CreateEntryForm = (props) => {
     );
 };
 
+const ViewEntryWindow = (props) => {
+    return (
+        <div></div>
+    );
+};
 
 const App = () => {
     //const [reloadDomos, setReloadDomos] = useState(false);
 
     return (
         <div>
-            <CreateEntryForm />
+            <CreateEntryWindow />
         </div>
     );
 };
