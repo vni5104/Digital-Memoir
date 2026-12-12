@@ -1,10 +1,6 @@
 const models = require('../models');
 const Entry = models.Entry;
 
-const journalPage = (req, res) => {
-    return res.render('app');
-};
-
 const createEntryPage = (req, res) => res.render('addPost');
 
 const createEntry = async (req, res) => {
@@ -14,7 +10,7 @@ const createEntry = async (req, res) => {
 
     const entryData = {
         title: req.body.title,
-        content: req.body.age,
+        content: req.body.content,
         owner: req.session.account._id,
     };
 
@@ -44,7 +40,6 @@ const getEntries = async (req, res) => {
 };
 
 module.exports = {
-    journalPage,
     createEntryPage,
     createEntry,
     getEntries,

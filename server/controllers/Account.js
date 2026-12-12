@@ -60,9 +60,18 @@ const signup = async (req, res) => {
     }
 };
 
+// const changePassword = (req, res) => {
+//     if (!req.body.newPass) {
+//         return res.status(400).json({});
+//     }
+
+//     //
+// };
+
 module.exports = {
     loginPage,
     login,
     logout,
     signup,
+    //changePassword,
 };

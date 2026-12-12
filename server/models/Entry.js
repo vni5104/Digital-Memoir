@@ -15,10 +15,10 @@ const EntrySchema = new mongoose.Schema({
         type: Date,
         default: Date.now
     },
-    owner: {
+    journal: {
         type: mongoose.Schema.ObjectId,
         required: true,
-        ref: 'Account'
+        ref: 'Journal'
     }
 });
 
