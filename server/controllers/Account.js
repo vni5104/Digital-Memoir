@@ -101,8 +101,16 @@ const updatePassword = async (req, res) => {
     }
 };
 
-const upgradeAccount = (req, res) => {
-    return res.status(400).json({});
+const upgradeAccount = async (req, res) => {
+    const upgradedAccount = await Account.findOneAndUpdate(
+        {_id: req.session.account._id},
+        { $set: {premium: true} },
+        { returnDocument: 'after'}
+    );
+
+    await upgradedAccount.save();
+
+    return res.json({ redirect: '/entry'});
 };
 
 module.exports = {
