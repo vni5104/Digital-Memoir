@@ -1,25 +1,43 @@
 const React = require('react');
+const helper = require('./helper.js');
 const { createRoot } = require('react-dom/client');
 
-// const handleUpgrade = (e) => {
-//     e.preventDefault();
-//     return false;
-// };
 
-const ChangePasswordForm = (props) => {
+const handleUpdatePassword = (e) => {
+    e.preventDefault();
+
+    const oldPass = e.target.querySelector('#oldPass').value;
+    const newPass1 = e.target.querySelector('#newPass1').value;
+    const newPass2 = e.target.querySelector('#newPass2').value;
+
+    helper.sendPost(e.target.action, {oldPass, newPass1, newPass2});
+};
+
+const UpdatePasswordForm = (props) => {
     return (
-        <form>
+        <form onSubmit={(e) => handleUpdatePassword(e)} action="/updatePassword" method="POST">
+            <input id="oldPass" type="password" placeholder="Current Password" />
+            <br />
+            <input id="newPass1" type="password" placeholder="New Password" />
+            <br />
+            <input id="newPass2" type="password" placeholder="Confirm New Password" />
+            <br /><br />
+
             <input type="submit" />
         </form>
     );
 };
 
+const handleUpgradeAccount = (e) => {
+    e.preventDefault();
+
+    helper.sendPost(e.target.action, {});
+};
+
 const UpgradeAccountForm = (props) => {
     return (
-        <form>
-            <input id="oldPass1" type="password" />
-            <input id="oldPass2" type="password" />
-            <input type="submit" />
+        <form onSubmit={(e) => handleUpgradeAccount(e)} action="/upgradeAccount" method="POST">
+            <input type="submit" value="Upgrade Account" />
         </form>
     );
 };
@@ -27,7 +45,7 @@ const UpgradeAccountForm = (props) => {
 const App = () => {
     return (
         <div>
-            <ChangePasswordForm />
+            <UpdatePasswordForm />
             <UpgradeAccountForm />
         </div>
     );

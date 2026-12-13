@@ -16,10 +16,13 @@ const router = (app) => {
     app.get('/entry', mid.requiresLogin, controllers.Entry.entryPage);
     app.post('/entry', mid.requiresLogin, controllers.Entry.createEntry);
 
-    app.get('/settings', mid.requiresLogin, controllers.Account.settingsPage);
-
     app.get('/getJournals', mid.requiresLogin, controllers.Journal.getJournals);
     app.post('/journal', mid.requiresLogin, controllers.Journal.createJournal);
+
+    app.get('/settings', mid.requiresLogin, controllers.Account.settingsPage);
+
+    app.post('/updatePassword', mid.requiresLogin, controllers.Account.updatePassword);
+    app.post('/upgradeAccount', mid.requiresLogin, controllers.Account.upgradeAccount);
 
     app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
 };

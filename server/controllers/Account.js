@@ -1,6 +1,8 @@
 const models = require('../models');
 const Account = models.Account;
 
+const bcrypt = require('bcrypt');
+
 const loginPage = (req, res) => {
     return res.render('login');
 };
@@ -66,22 +68,42 @@ const settingsPage = (req, res) => {
     return res.render('settings');
 };
 
-// const changePassword = async (req, res) => {
-//     if (!req.body.oldPass || !req.body.newPass1 || !req.body.newPass2) {
-//         return res.status(400).json({error: "All fields are required"});
-//     }
+const updatePassword = async (req, res) => {
+    if (!req.body.oldPass || !req.body.newPass1 || !req.body.newPass2) {
+        return res.status(400).json({error: "All fields are required"});
+    }
 
-//     // try {
-//     //     const doc = Account.findOne({req.session.account})
-//     // } catch (err) {
-//     //     console.log(err);
-//     // }
+    try {
+        const account = await Account.findOne({_id: req.session.account._id}).lean().exec();
+        const match = await bcrypt.compare(req.body.oldPass, account.password);
 
-//     if (req.body.newPass1 != req.body.newPass2) {
-//         return res.status(400).json({error: "New passwords must match"});
-//     }
-//     //
-// };
+        if (!match) {
+            return res.status(400).json({error: "Current password is incorrect"});
+        }
+
+        if (req.body.newPass1 != req.body.newPass2) {
+            return res.status(400).json({error: "New passwords must match"});
+        }
+
+        const hash = await Account.generateHash(req.body.newPass1);
+
+        const updatedAccount = await Account.findOneAndUpdate(
+            { _id: req.session.account._id},
+            { $set: {password: hash}},
+            { returnDocument: 'after'}
+        );
+        await updatedAccount.save();
+
+        return res.json({ redirect: '/logout'});
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({error: 'An error occured updating password'});
+    }
+};
+
+const upgradeAccount = (req, res) => {
+    return res.status(400).json({});
+};
 
 module.exports = {
     loginPage,
@@ -89,5 +111,6 @@ module.exports = {
     logout,
     signup,
     settingsPage,
-    //changePassword,
+    updatePassword,
+    upgradeAccount,
 };
