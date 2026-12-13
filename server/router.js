@@ -19,6 +19,7 @@ const router = (app) => {
     app.get('/settings', mid.requiresLogin, controllers.Account.settingsPage);
 
     app.get('/getJournals', mid.requiresLogin, controllers.Journal.getJournals);
+    app.post('/journal', mid.requiresLogin, controllers.Journal.createJournal);
 
     app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
 };

@@ -20,6 +20,11 @@ const EntrySchema = new mongoose.Schema({
         required: true,
         ref: 'Journal'
     },
+    owner: {
+        type: mongoose.Schema.ObjectId,
+        required: true,
+        ref: 'Account'
+    }
 });
 
 EntrySchema.statics.toAPI = (doc) => ({

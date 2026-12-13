@@ -8,25 +8,52 @@ const handleCreateEntry = (e) => {
 
     const title = e.target.querySelector("#title").value;
     const content = e.target.querySelector("#content").value;
+    const journal = e.target.querySelector('#journal').value;
+    // console.log(journal);
+
+    helper.sendPost(e.target.action, {title, content, journal});
 };
 
 const CreateEntryWindow = (props) => {
+    const journalOptions = props.journals.map(journal => {
+        return (
+            <option value={journal._id}>{journal.name}</option>
+        );
+    });
+
     return (
-        <form id="entryForm">
-            <input id="title" type="text" placeholder="Title" />
-            <input id="content" type="text" placeholder="Start writing..." />
+        <details>
+            <summary>Create New Entry</summary>
+            <form id="entryForm" onSubmit={(e) => handleCreateEntry(e)} action="/entry"
+                method="POST">
+                <input id="title" type="text" placeholder="Title" />
+                <input id="content" type="text" placeholder="Start writing..." />
 
-            <select id="journal"></select>
+                <select id="journal">
+                    {journalOptions}
+                </select>
 
-            <input type="submit" />
-        </form>
+                <input type="submit" />
+            </form>
+        </details>
     );
 };
 
-const CreateJournalWindow = (props) => {
+
+const handleCreateJournal = (e) => {
+    e.preventDefault();
+    
+    const name = e.target.querySelector('#name').value;
+    const description = e.target.querySelector('#description').value;
+
+    helper.sendPost(e.target.action, {name, description});
+};
+
+const CreateJournalForm = (props) => {
     return (
-        <form id="journalForm">
-            <input id="title" type="text" placeholder="Journal Name" />
+        <form id="journalForm" onSubmit={(e) => handleCreateJournal(e)} action="/journal" 
+            method="POST">
+            <input id="name" type="text" placeholder="Journal Name" />
             <input id="description" type="text" placeholder="Journal Description" />
 
             <input type="submit" />
@@ -38,13 +65,15 @@ const WelcomeWindow = (props) => {
     return (
         <div>
             <h2>Welcome to Digital Memoir</h2>
-            <p>You don't have a journal yet</p>
-            <a>Create Your First Journal</a>
+            <p>Get started by creating your first journal</p>
+            <CreateJournalForm />
         </div>
-    )
+    );
 };
 
 const EntryList = (props) => {
+    const [entries, setEntries] = useState(props.entries);
+    
     return (
         <div></div>
     );
@@ -53,23 +82,26 @@ const EntryList = (props) => {
 const JournalList = (props) => {
     const [journals, setJournals] = useState(props.journals);
     
-    useEffect(() => {
-        const loadJournalsFromServer = async () => {
-            const response = await fetch('/getJournals');
-            const data = await response.json();
-            setJournals(data.journals);
-        };
+    // useEffect(() => {
+    //     const loadJournalsFromServer = async () => {
+    //         const response = await fetch('/getJournals');
+    //         const data = await response.json();
+    //         setJournals(data.journals);
+    //     };
 
-        loadJournalsFromServer();
-    }, []);
+    //     loadJournalsFromServer();
+    // }, [props.journals]);
+
+
 };
 
 const App = () => {
     const [reload, setReload] = useState(false);
+
     const [journals, setJournals] = useState([]);
+    const [premium, setPremium] = useState(false);
 
-    // const welcome = document.getElementById('welcome');
-
+    //Load user's journals from server
     useEffect(() => {
         const loadJournalsFromServer = async () => {
             const response = await fetch('/getJournals');
@@ -80,34 +112,29 @@ const App = () => {
         loadJournalsFromServer();
     }, []);
 
+    // useEffect(() => {
+    //     const loadPremiumStatus = async () => {
+    //         const response = await fetch()
+    //     }
+    // })
+
+    //If user has no journal, present the welcome screen
     if (journals.length === 0) {
-        // setShowWelcome(true);
-        return (
-            <WelcomeWindow />
-        );
+        return (<WelcomeWindow />);
     }
 
+    //Otherwise, present the default home page
     return (
         <div>
-            <CreateEntryWindow />
+            <CreateEntryWindow journals={journals}/>
             <JournalList journals={journals} />
+            <EntryList entries={[]} />
         </div>
     );    
 };
 
 const init = () => {
     const root = createRoot(document.getElementById('app'));
-
-
-    // const firstJournalButton = document.getElementById('createFirstJournalButton');
-    // console.log(firstJournalButton);
-
-    // firstJournalButton.addEventListener('click', (e) => {
-    //     e.preventDefault();
-    //     root.render(<CreateJournalWindow />);
-    //     return false;
-    // });
-
     root.render(<App />);
 };
 
