@@ -13,11 +13,12 @@ const router = (app) => {
 
     // app.get('/journal', mid.requiresLogin, controllers.Entry.journalPage);
 
-    app.get('/createEntry', mid.requiresLogin, controllers.Entry.createEntryPage);
-    app.post('/createEntry', mid.requiresLogin, controllers.Entry.createEntry);
+    app.get('/entry', mid.requiresLogin, controllers.Entry.entryPage);
+    app.post('/entry', mid.requiresLogin, controllers.Entry.createEntry);
 
-    app.get('/maker', mid.requiresLogin, controllers.Domo.makerPage);
-    app.post('/maker', mid.requiresLogin, controllers.Domo.makeDomo);
+    app.get('/settings', mid.requiresLogin, controllers.Account.settingsPage);
+
+    app.get('/getJournals', mid.requiresLogin, controllers.Journal.getJournals);
 
     app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
 };

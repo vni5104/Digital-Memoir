@@ -1,7 +1,11 @@
 const models = require('../models');
 const Entry = models.Entry;
 
-const createEntryPage = (req, res) => res.render('addPost');
+const entryPage = (req, res) => {
+    return res.render('app');
+};
+
+//const createEntryPage = (req, res) => res.render('addPost');
 
 const createEntry = async (req, res) => {
     if (!req.body.title || !req.body.content) {
@@ -40,7 +44,7 @@ const getEntries = async (req, res) => {
 };
 
 module.exports = {
-    createEntryPage,
+    entryPage,
     createEntry,
     getEntries,
 };

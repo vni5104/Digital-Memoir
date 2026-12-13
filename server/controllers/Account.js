@@ -24,8 +24,10 @@ const login = (req, res) => {
         }
 
         req.session.account = Account.toAPI(account);
+        // console.log(req.session.account);
+        // console.log(req.session.account.password);
 
-        return res.json({ redirect: '/maker'});
+        return res.json({ redirect: '/entry'});
     });
 };
 
@@ -49,7 +51,7 @@ const signup = async (req, res) => {
         await newAccount.save();
         req.session.account = Account.toAPI(newAccount);
         
-        return res.json({ redirect: '/maker' });
+        return res.json({ redirect: '/entry' });
     } catch (err) {
         console.log(err);
 
@@ -60,11 +62,24 @@ const signup = async (req, res) => {
     }
 };
 
-// const changePassword = (req, res) => {
-//     if (!req.body.newPass) {
-//         return res.status(400).json({});
+const settingsPage = (req, res) => {
+    return res.render('settings');
+};
+
+// const changePassword = async (req, res) => {
+//     if (!req.body.oldPass || !req.body.newPass1 || !req.body.newPass2) {
+//         return res.status(400).json({error: "All fields are required"});
 //     }
 
+//     // try {
+//     //     const doc = Account.findOne({req.session.account})
+//     // } catch (err) {
+//     //     console.log(err);
+//     // }
+
+//     if (req.body.newPass1 != req.body.newPass2) {
+//         return res.status(400).json({error: "New passwords must match"});
+//     }
 //     //
 // };
 
@@ -73,5 +88,6 @@ module.exports = {
     login,
     logout,
     signup,
+    settingsPage,
     //changePassword,
 };

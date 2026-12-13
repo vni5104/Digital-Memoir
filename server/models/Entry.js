@@ -19,7 +19,7 @@ const EntrySchema = new mongoose.Schema({
         type: mongoose.Schema.ObjectId,
         required: true,
         ref: 'Journal'
-    }
+    },
 });
 
 EntrySchema.statics.toAPI = (doc) => ({
