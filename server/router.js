@@ -2,7 +2,7 @@ const controllers = require('./controllers');
 const mid = require('./middleware');
 
 const router = (app) => {
-    app.get('/getDomos', mid.requiresLogin, controllers.Domo.getDomos);
+    //app.get('/getDomos', mid.requiresLogin, controllers.Domo.getDomos);
 
     app.get('/login', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
     app.post('/login', mid.requiresSecure, mid.requiresLogout, controllers.Account.login);
@@ -10,9 +10,9 @@ const router = (app) => {
     app.post('/signup', mid.requiresSecure, mid.requiresLogout, controllers.Account.signup);
 
     app.get('/logout', mid.requiresLogin, controllers.Account.logout);
-
-    // app.get('/journal', mid.requiresLogin, controllers.Entry.journalPage);
-
+    
+    app.get('/getEntries', mid.requiresLogin, controllers.Entry.getEntries);
+    
     app.get('/entry', mid.requiresLogin, controllers.Entry.entryPage);
     app.post('/entry', mid.requiresLogin, controllers.Entry.createEntry);
 

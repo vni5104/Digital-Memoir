@@ -11,8 +11,7 @@ const createEntry = async (req, res) => {
         return res.status(400).json({error: 'All parameters are required'});
     }
 
-    const journal = await Journal.findOne({_id: '6b1e2aafa52717b206388455'}).lean().exec();
-    console.log
+    const journal = await Journal.findOne({_id: req.body.journal}).lean().exec();
 
     const entryData = {
         title: req.body.title,
@@ -37,15 +36,8 @@ const createEntry = async (req, res) => {
 };
 
 const getEntries = async (req, res) => {
-    let query;
-
-    if (req.body.filter) {
-        //
-    } else {
-        query = {owner: req.session.account._id};
-    }
-
     try {
+        const query = {owner: req.session.account._id};
         const docs = await Entry.find(query).select('title content dateCreated').lean().exec();
 
         return res.json({entries: docs});

@@ -9,7 +9,6 @@ const handleCreateEntry = (e) => {
     const title = e.target.querySelector("#title").value;
     const content = e.target.querySelector("#content").value;
     const journal = e.target.querySelector('#journal').value;
-    // console.log(journal);
 
     helper.sendPost(e.target.action, {title, content, journal});
 };
@@ -38,7 +37,6 @@ const CreateEntryWindow = (props) => {
         </details>
     );
 };
-
 
 const handleCreateJournal = (e) => {
     e.preventDefault();
@@ -74,8 +72,39 @@ const WelcomeWindow = (props) => {
 const EntryList = (props) => {
     const [entries, setEntries] = useState(props.entries);
     
+    useEffect(() => {
+        const loadEntriesFromServer = async () => {
+            const response = await fetch('/getEntries');
+            const data = await response.json();
+            // console.log(data.entries);
+            setEntries(data.entries);
+        };
+
+        loadEntriesFromServer();
+    }, [props.reload]);
+
+    if (entries.length === 0) {
+        return (
+            <div>
+                <p>No Entries Yet!</p>
+            </div>
+        );
+    }
+
+    const entryNodes = entries.map(entry => {
+        return (
+            <div key={entry._id}>
+                <h3>{entry.title}</h3>
+                <p>Posted: {entry.dateCreated}</p>
+                <p>{entry.content}</p>
+            </div>
+        );
+    });
+
     return (
-        <div></div>
+        <div>
+            {entryNodes}
+        </div>
     );
 };
 
@@ -126,9 +155,9 @@ const App = () => {
     //Otherwise, present the default home page
     return (
         <div>
-            <CreateEntryWindow journals={journals}/>
+            <CreateEntryWindow journals={journals} />
             <JournalList journals={journals} />
-            <EntryList entries={[]} />
+            <EntryList entries={[]} reload={reload} />
         </div>
     );    
 };

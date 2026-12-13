@@ -5,12 +5,11 @@ const getJournals = async (req, res) => {
     try {
         const query = {owner: req.session.account._id};
         const docs = await Journal.find(query).select('name description').lean().exec();
-
         //console.log(docs);
 
-        const temp = await Journal.findOne({_id: '6b1e2aafa52717b206388455'}).lean().exec();
-        console.log("From temp: ", temp);
-        console.log("From temp: ", temp._id);
+        // const temp = await Journal.findOne({_id: '6b1e2aafa52717b206388455'}).lean().exec();
+        // console.log("From temp: ", temp);
+        // console.log("From temp: ", temp._id);
 
         return res.json({journals: docs});
     } catch (err) {
@@ -18,7 +17,6 @@ const getJournals = async (req, res) => {
         return res.status(500).json({error: 'Error retrieving journals'});
     }
 };
-
 
 const createJournal = async (req, res) => {
     if (!req.body.name || !req.body.description) {
