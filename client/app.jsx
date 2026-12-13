@@ -38,33 +38,12 @@ const CreateEntryWindow = (props) => {
     );
 };
 
-const handleCreateJournal = (e) => {
-    e.preventDefault();
-    
-    const name = e.target.querySelector('#name').value;
-    const description = e.target.querySelector('#description').value;
-
-    helper.sendPost(e.target.action, {name, description});
-};
-
-const CreateJournalForm = (props) => {
-    return (
-        <form id="journalForm" onSubmit={(e) => handleCreateJournal(e)} action="/journal" 
-            method="POST">
-            <input id="name" type="text" placeholder="Journal Name" />
-            <input id="description" type="text" placeholder="Journal Description" />
-
-            <input type="submit" />
-        </form>
-    );
-};
-
 const WelcomeWindow = (props) => {
     return (
         <div>
             <h2>Welcome to Digital Memoir</h2>
             <p>Get started by creating your first journal</p>
-            <CreateJournalForm />
+            <a href='/journal'>Create Journal</a>
         </div>
     );
 };
@@ -121,7 +100,19 @@ const JournalList = (props) => {
     //     loadJournalsFromServer();
     // }, [props.journals]);
 
+    const journalItems = journals.map(journal => {
+        return (
+            <li key={journal._id}>{journal.name}</li>
+        );
+    });
 
+    return (
+        <div>
+            <ul>
+                {journalItems}
+            </ul>
+        </div>
+    )
 };
 
 const App = () => {

@@ -1,15 +1,15 @@
 const models = require('../models');
 const Journal = models.Journal;
+const Account = models.Account;
+
+const journalPage = (req, res) => {
+    return res.render('addJournal');
+}
 
 const getJournals = async (req, res) => {
     try {
         const query = {owner: req.session.account._id};
         const docs = await Journal.find(query).select('name description').lean().exec();
-        //console.log(docs);
-
-        // const temp = await Journal.findOne({_id: '6b1e2aafa52717b206388455'}).lean().exec();
-        // console.log("From temp: ", temp);
-        // console.log("From temp: ", temp._id);
 
         return res.json({journals: docs});
     } catch (err) {
@@ -30,6 +30,17 @@ const createJournal = async (req, res) => {
     };
 
     try {
+        const account = await Account.findOne({_id: req.session.account._id}).select('premium').lean().exec();
+        const journals = await Journal.find({owner: req.session.account._id}).lean().exec();
+
+        if (!account.premium) {
+            return res.status(400).json({error: "You need a premium account to create more journals"});
+        }
+
+        if (journals.length >= 5) {
+            return res.status(400).json({error: "You've reached your 5 journal limit"});
+        }
+
         const newJournal = new Journal(journalData);
         await newJournal.save();
         return res.status(201).json({name: newJournal.name, description: newJournal.description});
@@ -43,6 +54,7 @@ const createJournal = async (req, res) => {
 };
 
 module.exports = {
+    journalPage,
     getJournals,
     createJournal,
 };

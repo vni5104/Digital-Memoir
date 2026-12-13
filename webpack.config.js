@@ -4,7 +4,8 @@ module.exports = {
     entry: {
         app: './client/app.jsx',
         login: './client/login.jsx',
-        settings: './client/settings.jsx'
+        settings: './client/settings.jsx',
+        journal: './client/journal.jsx'
     },
     module: {
         rules: [
