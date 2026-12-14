@@ -3,6 +3,8 @@ const React = require('react');
 const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
+
+//Send /entry POST request
 const handleCreateEntry = (e, onEntryAdded) => {
     e.preventDefault();
 
@@ -13,6 +15,7 @@ const handleCreateEntry = (e, onEntryAdded) => {
     helper.sendPost(e.target.action, {title, content, journal}, onEntryAdded);
 };
 
+//CreateEntryForm - form to create new entry
 const CreateEntryForm = (props) => {
     const journalOptions = props.journals.map(journal => {
         return (
@@ -42,6 +45,7 @@ const CreateEntryForm = (props) => {
     );
 };
 
+//WelcomeWindow - screen to welcome new user and prompt them to create a journal
 const WelcomeWindow = (props) => {
     return (
         <div>
@@ -52,6 +56,7 @@ const WelcomeWindow = (props) => {
     );
 };
 
+//EntryList - list of user's entries
 const EntryList = (props) => {
     const [entries, setEntries] = useState(props.entries);
     
@@ -94,6 +99,7 @@ const EntryList = (props) => {
     );
 };
 
+//JournalList - list of user's journal(s)
 const JournalList = (props) => {
     const [journals, setJournals] = useState(props.journals);
 

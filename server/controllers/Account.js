@@ -67,7 +67,9 @@ const settingsPage = (req, res) => {
     return res.render('settings');
 };
 
+//updatePassword - updates user's password with the proper params
 const updatePassword = async (req, res) => {
+    //400 error if missing params
     if (!req.body.oldPass || !req.body.newPass1 || !req.body.newPass2) {
         return res.status(400).json({error: "All fields are required"});
     }
@@ -76,16 +78,19 @@ const updatePassword = async (req, res) => {
         const account = await Account.findOne({_id: req.session.account._id}).lean().exec();
         const match = await bcrypt.compare(req.body.oldPass, account.password);
 
+        //check if oldPass matches the user's current password
         if (!match) {
             return res.status(400).json({error: "Current password is incorrect"});
         }
 
+        //check if the new passwords match
         if (req.body.newPass1 != req.body.newPass2) {
             return res.status(400).json({error: "New passwords must match"});
         }
 
         const hash = await Account.generateHash(req.body.newPass1);
 
+        //update user's account information
         const updatedAccount = await Account.findOneAndUpdate(
             { _id: req.session.account._id},
             { $set: {password: hash}},
@@ -100,7 +105,9 @@ const updatePassword = async (req, res) => {
     }
 };
 
+//upgradeAccount - upgrade user account to a premium account
 const upgradeAccount = async (req, res) => {
+    //upgrade user's account
     const upgradedAccount = await Account.findOneAndUpdate(
         {_id: req.session.account._id},
         { $set: {premium: true} },

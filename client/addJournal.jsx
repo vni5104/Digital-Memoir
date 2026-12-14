@@ -4,6 +4,7 @@ const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
 
+//Send /journal POST request
 const handleCreateJournal = (e) => {
     e.preventDefault();
     
@@ -13,6 +14,7 @@ const handleCreateJournal = (e) => {
     helper.sendPost(e.target.action, {name, description});
 };
 
+//CreateJournalForm - form to create new journal
 const CreateJournalForm = (props) => {
     return (
         <form id="journalForm" onSubmit={(e) => handleCreateJournal(e)} action="/journal" 

@@ -3,6 +3,7 @@ const helper = require('./helper.js');
 const { createRoot } = require('react-dom/client');
 
 
+//Send /updatePassword POST request
 const handleUpdatePassword = (e) => {
     e.preventDefault();
 
@@ -13,6 +14,7 @@ const handleUpdatePassword = (e) => {
     helper.sendPost(e.target.action, {oldPass, newPass1, newPass2});
 };
 
+//UpdatePasswordForm - form to update password
 const UpdatePasswordForm = (props) => {
     return (
         <form onSubmit={(e) => handleUpdatePassword(e)} action="/updatePassword" method="POST">
@@ -28,12 +30,14 @@ const UpdatePasswordForm = (props) => {
     );
 };
 
+//Send /upgrade POST request
 const handleUpgradeAccount = (e) => {
     e.preventDefault();
 
     helper.sendPost(e.target.action, {});
 };
 
+//UpgradeAccountForm - form to upgrade user account
 const UpgradeAccountForm = (props) => {
     return (
         <form onSubmit={(e) => handleUpgradeAccount(e)} action="/upgradeAccount" 

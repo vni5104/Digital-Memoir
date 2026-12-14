@@ -6,6 +6,7 @@ const journalPage = (req, res) => {
     return res.render('addJournal');
 }
 
+//getJournals - retrieve all journals from a user
 const getJournals = async (req, res) => {
     try {
         const query = {owner: req.session.account._id};
@@ -18,7 +19,9 @@ const getJournals = async (req, res) => {
     }
 };
 
+//createJournal - create new journal with given params
 const createJournal = async (req, res) => {
+    //400 error if missing params
     if (!req.body.name || !req.body.description) {
         return res.status(400).json({ error: "Journal requires a name and description" });
     }
