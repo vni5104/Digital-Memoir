@@ -29,7 +29,7 @@ const createEntry = async (req, res) => {
     } catch(err) {
         console.log(err);
         if (err.code === 11000) {
-            return res.status(400).json({'Journal already exists!'});
+            return res.status(400).json({error: 'Journal already exists!'});
         }
         return res.status(500).json({error: 'An error occurred in adding entry'});
     }
