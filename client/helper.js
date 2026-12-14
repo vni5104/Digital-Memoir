@@ -3,8 +3,7 @@
    end in an error.
 */
 const handleError = (message) => {
-  // document.getElementById('errorMessage').textContent = message;
-  // document.getElementById('domoMessage').classList.remove('hidden');
+  //not implemented at this time
 };
 
 /* Sends post requests to the server using fetch. Will look for various
@@ -36,7 +35,7 @@ const sendPost = async (url, data, handler) => {
 };
 
 const hideError = () => {
-    // document.getElementById('domoMessage').classList.add('hidden');
+    //not implemented at this time
 };
 
 module.exports = {

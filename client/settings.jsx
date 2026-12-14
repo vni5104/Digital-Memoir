@@ -23,7 +23,7 @@ const UpdatePasswordForm = (props) => {
             <input id="newPass2" type="password" placeholder="Confirm New Password" />
             <br /><br />
 
-            <input type="submit" />
+            <input type="submit" className="formSubmit" />
         </form>
     );
 };
@@ -36,7 +36,8 @@ const handleUpgradeAccount = (e) => {
 
 const UpgradeAccountForm = (props) => {
     return (
-        <form onSubmit={(e) => handleUpgradeAccount(e)} action="/upgradeAccount" method="POST">
+        <form onSubmit={(e) => handleUpgradeAccount(e)} action="/upgradeAccount" 
+            method="POST" className="mainForm">
             <input type="submit" value="Upgrade Account" />
         </form>
     );

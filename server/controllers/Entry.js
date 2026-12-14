@@ -29,7 +29,7 @@ const createEntry = async (req, res) => {
     } catch(err) {
         console.log(err);
         if (err.code === 11000) {
-            return res.status(400).json({});
+            return res.status(400).json({'Journal already exists!'});
         }
         return res.status(500).json({error: 'An error occurred in adding entry'});
     }
@@ -38,8 +38,27 @@ const createEntry = async (req, res) => {
 const getEntries = async (req, res) => {
     try {
         const query = {owner: req.session.account._id};
-        const docs = await Entry.find(query).select('title content dateCreated').lean().exec();
+        const docs = await Entry.find(query).select('title content dateCreated journal').lean().exec();
 
+        return res.json({entries: docs});
+    } catch(err) {
+        console.log(err);
+        return res.status(500).json({error: 'Error retrieving entries'});
+    }
+};
+
+const getEntriesByJournal = async (req, res) => {
+    if (!req.query.name) {
+        return res.status(400).json({error: 'Journal name is required for query'});
+    }
+
+    try {
+        const journal = await Journal.findOne(
+            {owner: req.session.account._id, name: req.query.name}
+        ).select('name description').lean().exec();
+        // console.log(journal);
+
+        const docs = await Entry.find({journal: journal._id}).lean().exec();
         return res.json({entries: docs});
     } catch(err) {
         console.log(err);
@@ -51,4 +70,5 @@ module.exports = {
     entryPage,
     createEntry,
     getEntries,
+    getEntriesByJournal,
 };

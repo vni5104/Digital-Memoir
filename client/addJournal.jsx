@@ -16,11 +16,11 @@ const handleCreateJournal = (e) => {
 const CreateJournalForm = (props) => {
     return (
         <form id="journalForm" onSubmit={(e) => handleCreateJournal(e)} action="/journal" 
-            method="POST">
+            method="POST" className="mainForm">
             <input id="name" type="text" placeholder="Journal Name" />
             <input id="description" type="text" placeholder="Journal Description" />
 
-            <input type="submit" />
+            <input type="submit" className="formSubmit" />
         </form>
     );
 };

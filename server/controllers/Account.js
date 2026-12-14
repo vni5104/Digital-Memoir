@@ -3,6 +3,7 @@ const Account = models.Account;
 
 const bcrypt = require('bcrypt');
 
+
 const loginPage = (req, res) => {
     return res.render('login');
 };
@@ -26,8 +27,6 @@ const login = (req, res) => {
         }
 
         req.session.account = Account.toAPI(account);
-        // console.log(req.session.account);
-        // console.log(req.session.account.password);
 
         return res.json({ redirect: '/entry'});
     });

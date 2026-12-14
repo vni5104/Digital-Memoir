@@ -3,17 +3,17 @@ const React = require('react');
 const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
-const handleCreateEntry = (e) => {
+const handleCreateEntry = (e, onEntryAdded) => {
     e.preventDefault();
 
     const title = e.target.querySelector("#title").value;
     const content = e.target.querySelector("#content").value;
     const journal = e.target.querySelector('#journal').value;
 
-    helper.sendPost(e.target.action, {title, content, journal});
+    helper.sendPost(e.target.action, {title, content, journal}, onEntryAdded);
 };
 
-const CreateEntryWindow = (props) => {
+const CreateEntryForm = (props) => {
     const journalOptions = props.journals.map(journal => {
         return (
             <option value={journal._id}>{journal.name}</option>
@@ -21,16 +21,20 @@ const CreateEntryWindow = (props) => {
     });
 
     return (
-        <details>
+        <details id="createEntry">
             <summary>Create New Entry</summary>
-            <form id="entryForm" onSubmit={(e) => handleCreateEntry(e)} action="/entry"
+            <form id="createEntryForm" onSubmit={(e) => handleCreateEntry(e, props.triggerReload)} action="/entry"
                 method="POST">
                 <input id="title" type="text" placeholder="Title" />
+                <br />
                 <input id="content" type="text" placeholder="Start writing..." />
+                <br />
 
-                <select id="journal">
+                <label for="journalOption">Journal: </label>
+                <select id="journal" name="journalOption">
                     {journalOptions}
                 </select>
+                <br /><br />
 
                 <input type="submit" />
             </form>
@@ -55,7 +59,6 @@ const EntryList = (props) => {
         const loadEntriesFromServer = async () => {
             const response = await fetch('/getEntries');
             const data = await response.json();
-            // console.log(data.entries);
             setEntries(data.entries);
         };
 
@@ -74,43 +77,41 @@ const EntryList = (props) => {
         return (
             <div key={entry._id}>
                 <h3>{entry.title}</h3>
-                <p>Posted: {entry.dateCreated}</p>
-                <p>{entry.content}</p>
+                <p className="postedDate">Posted: {entry.dateCreated}</p>
+                <p className="entryContent">{entry.content}</p>
+                <p className="entryJournal">Journal: {entry.journal}</p>
             </div>
         );
     });
 
     return (
-        <div>
-            {entryNodes}
+        <div id="entrySection">
+            <h2>My Entries</h2>
+            <div id="entries">
+                {entryNodes}
+            </div>
         </div>
     );
 };
 
 const JournalList = (props) => {
     const [journals, setJournals] = useState(props.journals);
-    
-    // useEffect(() => {
-    //     const loadJournalsFromServer = async () => {
-    //         const response = await fetch('/getJournals');
-    //         const data = await response.json();
-    //         setJournals(data.journals);
-    //     };
-
-    //     loadJournalsFromServer();
-    // }, [props.journals]);
 
     const journalItems = journals.map(journal => {
         return (
-            <li key={journal._id}>{journal.name}</li>
+            <li key={journal._id}>
+                {journal.name} ({journal._id})
+            </li>
         );
     });
 
     return (
-        <div>
+        <div id="journals">
+            <h2>My Journals</h2>
             <ul>
                 {journalItems}
             </ul>
+            <a href='/journal'>Create New Journal</a>
         </div>
     )
 };
@@ -119,7 +120,6 @@ const App = () => {
     const [reload, setReload] = useState(false);
 
     const [journals, setJournals] = useState([]);
-    const [premium, setPremium] = useState(false);
 
     //Load user's journals from server
     useEffect(() => {
@@ -132,12 +132,6 @@ const App = () => {
         loadJournalsFromServer();
     }, []);
 
-    // useEffect(() => {
-    //     const loadPremiumStatus = async () => {
-    //         const response = await fetch()
-    //     }
-    // })
-
     //If user has no journal, present the welcome screen
     if (journals.length === 0) {
         return (<WelcomeWindow />);
@@ -146,8 +140,10 @@ const App = () => {
     //Otherwise, present the default home page
     return (
         <div>
-            <CreateEntryWindow journals={journals} />
-            <JournalList journals={journals} />
+            <div id="menu">
+                <CreateEntryForm journals={journals} triggerReload={() => setReload(!reload)} />
+                <JournalList journals={journals} />
+            </div>
             <EntryList entries={[]} reload={reload} />
         </div>
     );    

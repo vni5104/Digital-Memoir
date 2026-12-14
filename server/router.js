@@ -9,6 +9,7 @@ const router = (app) => {
     app.get('/logout', mid.requiresLogin, controllers.Account.logout);
     
     app.get('/getEntries', mid.requiresLogin, controllers.Entry.getEntries);
+    app.get('/getEntriesByJournal', mid.requiresLogin, controllers.Entry.getEntriesByJournal);
     
     app.get('/entry', mid.requiresLogin, controllers.Entry.entryPage);
     app.post('/entry', mid.requiresLogin, controllers.Entry.createEntry);

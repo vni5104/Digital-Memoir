@@ -43,6 +43,7 @@ const createJournal = async (req, res) => {
 
         const newJournal = new Journal(journalData);
         await newJournal.save();
+        
         return res.status(201).json({name: newJournal.name, description: newJournal.description});
     } catch(err) {
         console.log(err);
